@@ -12,6 +12,9 @@ if uploaded is not None:
     st.write("Original Data:", df.head())
 
     if st.button("Clean Data"):
+        # Columns clean
+        df.columns = df.columns.str.strip().str.lower().str.replace(' ', '_')
+        
         # Missing values fill
         for col in df.select_dtypes(include=['object']).columns:
             df[col] = df[col].fillna('Unknown')
@@ -22,9 +25,15 @@ if uploaded is not None:
         st.success("Data cleaned!")
         st.write("Cleaned Data:", df.head())
 
+        # Chart with error handling
         fig, ax = plt.subplots()
-        sns.countplot(x='depression', data=df)
-        st.pyplot(fig)
+        if 'depression' in df.columns:
+            sns.countplot(x='depression', data=df)
+            st.pyplot(fig)
+        else:
+            st.warning("Column 'depression' not found. Showing first 5 rows instead.")
+            st.write(df.head())
 
+        # Download
         csv = df.to_csv(index=False).encode('utf-8')
         st.download_button("Download Clean CSV", csv, "clean.csv", "text/csv")

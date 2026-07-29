@@ -1,4 +1,3 @@
-# ml-internship-week1
 # Week 1: Data Cleaning Tool
 
 ## Dataset
@@ -21,4 +20,7 @@ A simple web app to upload, clean, and download datasets.
 - `requirements.txt` - Dependencies
 
 ## Live Demo
-[Streamlit URL will be added after deployment]
+https://ml-internship-week1-gz9nhrntoewwregzmnncyy.streamlit.app/
+
+## GitHub Repository
+https://github.com/RamalTariq21/ml-internship-week1
